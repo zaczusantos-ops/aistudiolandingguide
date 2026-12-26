@@ -6,9 +6,9 @@
 *Interactive 3D Lunar South Pole Explorer & Scientific Landing-Site Navigator — NASA Space Apps Challenge*
 
 [![Live 3D App](https://img.shields.io/badge/Live_3D_App-GitHub_Pages-38BDF8?style=for-the-badge&logo=githubpages&logoColor=0B1020)](https://zaczusantos-ops.github.io/aistudiolandingguide/)
-[![NASA Data](https://img.shields.io/badge/NASA_Data-LRO%2FLOLA_%2B_SPICE-F59E0B?style=for-the-badge&logo=nasa&logoColor=0B1020)](#scientific-layer--camada-científica)
-[![Frontend](https://img.shields.io/badge/Frontend-React_19_%2B_Three.js_%2B_TS-818CF8?style=for-the-badge&logo=threedotjs&logoColor=white)](#architecture--arquitetura)
-[![Python Science](https://img.shields.io/badge/Science_Engine-Python_3.12_%2B_SPICE-0B1020?style=for-the-badge&logo=python&logoColor=38BDF8)](#scientific-layer--camada-científica)
+[![NASA Data](https://img.shields.io/badge/NASA_Data-LRO%2FLOLA_%2B_SPICE-F59E0B?style=for-the-badge&logo=nasa&logoColor=0B1020)](./outputs/)
+[![Frontend](https://img.shields.io/badge/Frontend-React_19_%2B_Three.js_%2B_TS-818CF8?style=for-the-badge&logo=threedotjs&logoColor=white)](./frontend/)
+[![Python Science](https://img.shields.io/badge/Science_Engine-Python_3.12_%2B_SPICE-0B1020?style=for-the-badge&logo=python&logoColor=38BDF8)](./science/src/lunar_science/navigator/)
 
 [🇧🇷 Português](#-português) · [🇺🇸 English](#-english)
 
