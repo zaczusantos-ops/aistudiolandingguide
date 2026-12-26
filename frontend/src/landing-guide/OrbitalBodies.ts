@@ -1,3 +1,4 @@
+import { assetUrl } from '../assetUrl';
 import * as THREE from 'three';
 import { ORBITAL_BODY_RADII } from './orbitalBodyScale';
 
@@ -52,9 +53,9 @@ type InternalState = Mutable<Omit<OrbitalBodiesState, 'earth' | 'sun'>> & {
   sun: Mutable<OrbitalBodyState>;
 };
 
-const EARTH_MAP = '/assets/lunar/earth-orbital.jpg';
-const CLOUD_MAP = '/assets/lunar/earth-clouds-orbital.jpg';
-const SUN_MAP = '/assets/lunar/sun-orbital.jpg';
+const EARTH_MAP = assetUrl('assets/lunar/earth-orbital.jpg');
+const CLOUD_MAP = assetUrl('assets/lunar/earth-clouds-orbital.jpg');
+const SUN_MAP = assetUrl('assets/lunar/sun-orbital.jpg');
 
 const EARTH_VERTEX = /* glsl */`
   varying vec2 vUv;

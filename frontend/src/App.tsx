@@ -5,6 +5,7 @@ import { Explanation } from './explorer/Explanation';
 import { formatElevation, getConditions } from './explorer/geometry';
 import { createCustomScenario, createNamedScenario, formatCoordinates, formatUtc, parseUtcInput, type Scenario } from './explorer/scenario';
 import type { SurfaceMode } from './landing-guide/lunarTerrainEngine';
+import { assetUrl } from './assetUrl';
 
 // The checked-in fixture is validated in contract tests, without compiling
 // Ajv and revalidating 1.4 MB before the first browser render.
@@ -16,7 +17,7 @@ const NEXT = ['Continue to date & time', 'Continue to sunlight & energy', 'Conti
 export interface AppProps { dataset?: NavigatorDatasetV1 }
 
 function MoonPoster({ unavailable = false }: { unavailable?: boolean }) {
-  return <div className="moon-poster"><img src="/assets/lunar/moon-poster.jpg" alt="NASA LRO photographic Moon mosaic; reference image with illustrative lighting" width="1024" height="1024" fetchPriority="high" /><p role="status">{unavailable ? '3D view unavailable. Use the location list to keep exploring.' : 'Loading the interactive Moon…'}</p></div>;
+  return <div className="moon-poster"><img src={assetUrl('assets/lunar/moon-poster.jpg')} alt="NASA LRO photographic Moon mosaic; reference image with illustrative lighting" width="1024" height="1024" fetchPriority="high" /><p role="status">{unavailable ? '3D view unavailable. Use the location list to keep exploring.' : 'Loading the interactive Moon…'}</p></div>;
 }
 class MoonBoundary extends React.Component<React.PropsWithChildren<{ onUnavailable: () => void }>, { failed: boolean }> {
   state = { failed: false };

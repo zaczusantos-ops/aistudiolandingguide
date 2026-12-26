@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { assetUrl } from '../assetUrl';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { resetMoonOrientation, rotateMoonOnOwnAxes } from './ownAxisRotation';
@@ -1390,7 +1391,7 @@ export const OriginalLunarViewport: React.FC<OriginalLunarViewportProps> = ({
         aria-hidden={mode !== '3d'}
       />
       {renderStatus !== 'ready' && mode === '3d' && (
-        <img className={`viewport-poster ${hasStarted ? '' : 'is-hero'}`} src="/assets/lunar/moon-poster.jpg"
+        <img className={`viewport-poster ${hasStarted ? '' : 'is-hero'}`} src={assetUrl('assets/lunar/moon-poster.jpg')}
           width={1024} height={1024}
           alt="NASA LRO reference Moon image. Its lighting is illustrative and it cannot be clicked." />
       )}

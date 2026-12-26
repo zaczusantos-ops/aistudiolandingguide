@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { assetUrl } from '../assetUrl';
 import { LandingSiteEntry, MissionWindow } from '../navigator/types';
 import './home-explainers.css';
 
@@ -25,8 +26,8 @@ const NasaExplainerVideo: React.FC<NasaExplainerVideoProps> = ({
   return (
     <figure className="section-visual-frame home-video">
       <video
-        src={`/assets/lunar/explainers/${id}.mp4`}
-        poster={`/assets/lunar/explainers/${id}.jpg`}
+        src={assetUrl(`assets/lunar/explainers/${id}.mp4`)}
+        poster={assetUrl(`assets/lunar/explainers/${id}.jpg`)}
         controls
         playsInline
         preload="none"
@@ -39,7 +40,7 @@ const NasaExplainerVideo: React.FC<NasaExplainerVideoProps> = ({
       >
         <track
           kind="captions"
-          src={`/assets/lunar/explainers/${id}.vtt`}
+          src={assetUrl(`assets/lunar/explainers/${id}.vtt`)}
           srcLang="en"
           label="English descriptions"
           default
@@ -166,7 +167,7 @@ export const HomeOverlay: React.FC<HomeOverlayProps> = ({ sites, missionWindow, 
             <figure className="section-visual-frame">
               <div className="polar-interactive-disc">
                 <img
-                  src="/assets/lunar/lola_south_pole_hillshade.jpg"
+                  src={assetUrl('assets/lunar/lola_south_pole_hillshade.jpg')}
                   alt="NASA LOLA south-pole terrain map from 80 to 90 degrees south, with zero degrees east at the top"
                   className="mission-lola-img-round"
                   loading="lazy"

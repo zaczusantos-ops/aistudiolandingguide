@@ -1,3 +1,4 @@
+import { assetUrl } from '../assetUrl';
 import { LandingSiteEntry } from '../navigator/types';
 
 export type SurfaceMode = 'realistic' | 'topography';
@@ -833,9 +834,9 @@ export interface DecodedImagePixels {
 }
 
 const REAL_ATLAS_URLS = [
-  '/assets/lunar/lroc_color_2k.jpg',
-  '/assets/lunar/ldem_global_2k.png',
-  '/assets/lunar/ldem_south_pole_1k.png',
+  assetUrl('assets/lunar/lroc_color_2k.jpg'),
+  assetUrl('assets/lunar/ldem_global_2k.png'),
+  assetUrl('assets/lunar/ldem_south_pole_1k.png'),
 ] as const;
 
 function loadImagePixels(url: string): Promise<DecodedImagePixels> {

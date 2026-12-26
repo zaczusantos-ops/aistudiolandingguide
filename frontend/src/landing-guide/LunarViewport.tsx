@@ -1,4 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
+import { assetUrl } from '../assetUrl';
 import { bodyDirectionAt, type ExplorerSite } from '../explorer/geometry';
 import type { LandingSiteEntry } from '../navigator/types';
 import type { LunarAtlasData, SurfaceMode } from './lunarTerrainEngine';
@@ -175,7 +176,7 @@ export function LunarViewport({
       role="region" aria-label="Interactive Moon" aria-describedby={instructionsId} onKeyDown={keyDown}
       onFocus={event => { if (event.target === event.currentTarget) pause(); }}>
       <div style={{ ...sceneStyle, display: renderStatus === 'ready' ? 'none' : 'grid', placeItems: 'center', pointerEvents: 'none' }}>
-        <img src="/assets/lunar/moon-poster.jpg" alt="NASA Moon reference image. Its lighting is illustrative and does not represent the chosen date. Use the location list to select a point."
+        <img src={assetUrl('assets/lunar/moon-poster.jpg')} alt="NASA Moon reference image. Its lighting is illustrative and does not represent the chosen date. Use the location list to select a point."
           loading="eager" fetchPriority="high" decoding="async" onLoad={() => setReferenceReady(true)} onError={() => setReferenceError(true)}
           style={{ display: referenceError ? 'none' : 'block', width: 'min(80%, 480px)', height: 'auto', maxHeight: '85%', objectFit: 'contain' }} />
         {!referenceReady && <span style={{ position: 'absolute', color: '#a1a1aa', fontSize: 14 }}>{referenceError ? 'Lunar image unavailable. Use the location list.' : 'Loading lunar image…'}</span>}

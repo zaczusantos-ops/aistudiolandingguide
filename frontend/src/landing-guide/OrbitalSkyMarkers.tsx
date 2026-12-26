@@ -1,4 +1,5 @@
 import React, { useId } from 'react';
+import { assetUrl } from '../assetUrl';
 import './orbital-sky.css';
 
 interface OrbitalSkyMarkersProps {
@@ -70,7 +71,7 @@ export function OrbitalSkyMarkers({ sunRef, earthRef, siteName, currentUtc }: Or
                 <g className="direction-earth-disk" aria-hidden="true">
                   <circle className="direction-earth-base" cx={0} cy={0} r={18} />
                   <image
-                    href="/assets/lunar/earth-direction.jpg"
+                    href={assetUrl('assets/lunar/earth-direction.jpg')}
                     x={-18}
                     y={-18}
                     width={36}

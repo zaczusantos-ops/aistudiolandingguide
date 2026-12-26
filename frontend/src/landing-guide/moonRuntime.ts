@@ -1,3 +1,4 @@
+import { assetUrl } from '../assetUrl';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { buildDisplacedMoonGeometry, readPackedElevationRaster, sampleTerrainHeightKm, terrainRadius, yieldForMoonTerrain, type TerrainRasters, type PackedElevationRaster } from './terrainRecovery';
@@ -311,7 +312,7 @@ export function createMoonRuntime(mount: HTMLElement, initial: MoonRuntimeOption
     if ((!force && !options.detail) || detailRequested) return;
     detailRequested = true;
     callbacks.detail('loading');
-    polarTexture = new THREE.TextureLoader().load('/assets/lunar/ldem_south_pole_1k.png', texture => {
+    polarTexture = new THREE.TextureLoader().load(assetUrl('assets/lunar/ldem_south_pole_1k.png'), texture => {
       if (disposed) { texture.dispose(); return; }
       texture.flipY = false;
       texture.colorSpace = THREE.NoColorSpace;
@@ -336,7 +337,7 @@ export function createMoonRuntime(mount: HTMLElement, initial: MoonRuntimeOption
     if ((!force && !options.topography) || topographyRequested) return;
     topographyRequested = true;
     callbacks.topography('loading');
-    elevationTexture = new THREE.TextureLoader().load('/assets/lunar/ldem_global_2k.png', texture => {
+    elevationTexture = new THREE.TextureLoader().load(assetUrl('assets/lunar/ldem_global_2k.png'), texture => {
       if (disposed) { texture.dispose(); return; }
       texture.flipY = false;
       texture.wrapS = THREE.RepeatWrapping;
@@ -363,7 +364,7 @@ export function createMoonRuntime(mount: HTMLElement, initial: MoonRuntimeOption
     loadTopography(true);
     loadDetail(true);
   };
-  mainTexture = new THREE.TextureLoader().load('/assets/lunar/lroc_color_2k.jpg', texture => {
+  mainTexture = new THREE.TextureLoader().load(assetUrl('assets/lunar/lroc_color_2k.jpg'), texture => {
     if (disposed) { texture.dispose(); return; }
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.wrapS = THREE.RepeatWrapping;
